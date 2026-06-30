@@ -1,0 +1,133 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Brand message",
+        "heading": "A minimal introduction for your store",
+        "text": "Use this area to introduce the store, explain the point of view, and guide visitors toward the catalog.",
+        "button_label": "View collection",
+        "content_alignment": "left"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured collection",
+        "text": "Select a collection to highlight a focused group of products.",
+        "product_limit": 4,
+        "show_vendor": false,
+        "button_label": "View collection",
+        "empty_text": "Choose a collection in the theme editor."
+      }
+    },
+    "product_grid": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "Product grid",
+        "text": "Choose products to create a flexible, product-agnostic grid.",
+        "columns_mobile": "2",
+        "columns_desktop": 4,
+        "show_vendor": false,
+        "empty_text": "Choose products in the theme editor."
+      }
+    },
+    "image_text": {
+      "type": "image-with-text",
+      "settings": {
+        "image_position": "left",
+        "heading": "Tell a neutral brand story",
+        "text": "Use this section for a flexible message about the store, process, materials, values, or customer support."
+      }
+    },
+    "trust_points": {
+      "type": "trust-points",
+      "blocks": {
+        "trust_point_1": {
+          "type": "point",
+          "settings": {
+            "heading": "Trust point",
+            "text": "Use this space for a short, factual message."
+          }
+        },
+        "trust_point_2": {
+          "type": "point",
+          "settings": {
+            "heading": "Trust point",
+            "text": "Use this space for a short, factual message."
+          }
+        },
+        "trust_point_3": {
+          "type": "point",
+          "settings": {
+            "heading": "Trust point",
+            "text": "Use this space for a short, factual message."
+          }
+        }
+      },
+      "block_order": [
+        "trust_point_1",
+        "trust_point_2",
+        "trust_point_3"
+      ],
+      "settings": {
+        "heading": "Trust points",
+        "text": "Add concise, store-wide reassurance points that apply across the catalog."
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question placeholder",
+            "answer": "Answer placeholder."
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question placeholder",
+            "answer": "Answer placeholder."
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question placeholder",
+            "answer": "Answer placeholder."
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ],
+      "settings": {
+        "heading": "FAQ",
+        "text": "Add common questions that apply to the store experience."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Newsletter",
+        "text": "Use this section for occasional store updates.",
+        "email_placeholder": "Email address",
+        "button_label": "Subscribe",
+        "success_text": "Thank you for subscribing."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection",
+    "product_grid",
+    "image_text",
+    "trust_points",
+    "faq",
+    "newsletter"
+  ]
+}

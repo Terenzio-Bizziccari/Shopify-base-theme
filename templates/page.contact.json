@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Contact",
+        "text": "Add a short, neutral introduction for the contact page.",
+        "button_label": "Send message",
+        "success_text": "Thank you for your message."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

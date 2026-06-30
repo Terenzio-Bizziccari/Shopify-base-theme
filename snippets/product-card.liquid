@@ -1,0 +1,70 @@
+{% doc %}
+  Renders a neutral product card.
+
+  @param {product} product - The product to render
+  @param {boolean} [show_vendor] - Show the product vendor
+
+  @example
+  {% render 'product-card', product: product %}
+{% enddoc %}
+
+{% liquid
+  assign show_product_vendor = show_vendor | default: false
+  assign product_price = product.price | money
+
+  if product.price_varies
+    assign product_price = product.price_min | money
+  endif
+%}
+
+<a class="product-card" href="{{ product.url }}">
+  <div class="product-card__media">
+    {% if product.featured_image %}
+      {% liquid
+        assign image_alt = product.featured_image.alt | default: product.title
+      %}
+      {{
+        product.featured_image
+        | image_url: width: 900
+        | image_tag: class: 'product-card__image', alt: image_alt
+      }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+    {% endif %}
+  </div>
+
+  <div class="product-card__content">
+    {% if show_product_vendor %}
+      {% if product.vendor != blank %}
+        <p class="product-card__vendor">{{ product.vendor }}</p>
+      {% endif %}
+    {% endif %}
+
+    <h3 class="product-card__title">{{ product.title | escape }}</h3>
+
+    {% if product.price_varies %}
+      <p class="product-card__price">{{ 'product_card.from_price_html' | t: price: product_price }}</p>
+    {% else %}
+      <p class="product-card__price">{{ product_price }}</p>
+    {% endif %}
+  </div>
+</a>
+
+{% stylesheet %}
+  .product-card__placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background-secondary);
+  }
+
+  .product-card__title {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .product-card__vendor,
+  .product-card__price {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+{% endstylesheet %}

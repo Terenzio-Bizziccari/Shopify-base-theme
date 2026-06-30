@@ -1,0 +1,111 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "Pagina no encontrada.",
+    "back_to_shopping": "Volver a comprar"
+  },
+  "blog": {
+    "article_comments": "Comentarios",
+    "article_metadata_html": "{{ date }} por {{ author }}",
+    "comment_form_body": "Comentario",
+    "comment_form_email": "Email",
+    "comment_form_name": "Nombre",
+    "comment_form_submit": "Publicar",
+    "comment_form_title": "Agregar un comentario"
+  },
+  "cart": {
+    "checkout": "Checkout",
+    "title": "Carrito",
+    "update": "Actualizar",
+    "remove": "Eliminar"
+  },
+  "header": {
+    "account": "Cuenta",
+    "cart": "Carrito",
+    "close": "Cerrar",
+    "menu": "Menu",
+    "search": "Buscar",
+    "search_placeholder": "Buscar",
+    "search_submit": "Buscar"
+  },
+  "footer": {
+    "copyright_html": "&copy; {{ year }} {{ shop }}",
+    "email_label": "Email",
+    "email_placeholder": "Direccion de email",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "links": "Enlaces",
+    "newsletter_heading": "Newsletter",
+    "newsletter_success": "Suscripcion confirmada.",
+    "newsletter_text": "Recibe actualizaciones ocasionales de esta tienda.",
+    "payment_methods": "Metodos de pago",
+    "pinterest": "Pinterest",
+    "policies": "Politicas",
+    "social": "Social",
+    "subscribe": "Suscribirse",
+    "tiktok": "TikTok",
+    "youtube": "YouTube"
+  },
+  "customers": {
+    "login": {
+      "email": "Email",
+      "password": "Contrasena",
+      "submit": "Iniciar sesion",
+      "title": "Acceso"
+    }
+  },
+  "collections": {
+    "title": "Colecciones"
+  },
+  "collection": {
+    "apply": "Aplicar",
+    "clear_all": "Borrar todo",
+    "empty": "No se encontraron productos.",
+    "filters": "Filtros",
+    "pagination": "Paginacion",
+    "product_count": "{{ count }} productos",
+    "sort_by": "Ordenar por"
+  },
+  "contact": {
+    "email": "Email",
+    "message": "Mensaje",
+    "name": "Nombre"
+  },
+  "localization": {
+    "country": "Pais / region",
+    "language": "Idioma",
+    "update": "Actualizar"
+  },
+  "product": {
+    "add_to_cart": "Agregar al carrito",
+    "description": "Descripcion",
+    "quantity": "Cantidad",
+    "unavailable": "No disponible",
+    "variant": "Variante"
+  },
+  "newsletter": {
+    "email_label": "Email"
+  },
+  "product_card": {
+    "from_price_html": "Desde {{ price }}"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Agregar a Apple Wallet",
+    "card": "Tarjeta de regalo",
+    "expired": "Esta tarjeta de regalo ha caducado",
+    "expires_on": "Caduca el {{ expires_on }}",
+    "use_at_checkout": "Usa esta tarjeta de regalo en el checkout"
+  },
+  "password": {
+    "title": "Esta tienda es privada",
+    "password": "Contrasena",
+    "enter": "Entrar"
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar articulos, paginas o productos",
+    "submit": "Buscar",
+    "no_results_html": "No se encontraron resultados para {{ terms }}",
+    "results_for_html": "{{ count }} resultados encontrados para {{ terms }}"
+  }
+}

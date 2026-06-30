@@ -1,0 +1,345 @@
+{% liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign active_filter_count = 0
+
+  for filter in collection.filters
+    assign active_filter_count = active_filter_count | plus: filter.active_values.size
+  endfor
+%}
+
+<section class="collection-page">
+  <header class="collection-page__header">
+    <div>
+      <h1>{{ collection.title }}</h1>
+
+      {% if collection.description != blank %}
+        <div class="collection-page__description">{{ collection.description }}</div>
+      {% endif %}
+    </div>
+
+    {% if collection.products_count > 0 %}
+      <p class="collection-page__count">
+        {{ 'collection.product_count' | t: count: collection.products_count }}
+      </p>
+    {% endif %}
+  </header>
+
+  <div class="collection-page__toolbar">
+    {% if section.settings.show_filters %}
+      {% if collection.filters.size > 0 %}
+        <details class="collection-page__filters">
+          <summary>
+            {{ 'collection.filters' | t }}
+            {% if active_filter_count > 0 %}
+              <span>{{ active_filter_count }}</span>
+            {% endif %}
+          </summary>
+
+          <div class="collection-page__filters-panel">
+            {% if active_filter_count > 0 %}
+              <div class="collection-page__active-filters">
+                <a href="{{ collection.url }}">{{ 'collection.clear_all' | t }}</a>
+
+                {% for filter in collection.filters %}
+                  {% for value in filter.active_values %}
+                    <a href="{{ value.url_to_remove }}">{{ value.label }}</a>
+                  {% endfor %}
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% for filter in collection.filters %}
+              {% if filter.type == 'list' or filter.type == 'boolean' %}
+                <details class="collection-page__filter-group">
+                  <summary>{{ filter.label }}</summary>
+
+                  <div class="collection-page__filter-values">
+                    {% for value in filter.values %}
+                      {% if value.active %}
+                        <a class="collection-page__filter-value is-active" href="{{ value.url_to_remove }}">
+                          <span>{{ value.label }}</span>
+                          <span>{{ value.count }}</span>
+                        </a>
+                      {% else %}
+                        <a class="collection-page__filter-value" href="{{ value.url_to_add }}">
+                          <span>{{ value.label }}</span>
+                          <span>{{ value.count }}</span>
+                        </a>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </details>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </details>
+      {% endif %}
+    {% endif %}
+
+    {% if section.settings.show_sorting %}
+      <form class="collection-page__sort" method="get">
+        {% for filter in collection.filters %}
+          {% for value in filter.active_values %}
+            <input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">
+          {% endfor %}
+        {% endfor %}
+
+        <label for="CollectionSort">{{ 'collection.sort_by' | t }}</label>
+        <select id="CollectionSort" name="sort_by">
+          {% for option in collection.sort_options %}
+            <option
+              value="{{ option.value }}"
+              {% if option.value == sort_by %}
+                selected
+              {% endif %}
+            >
+              {{ option.name }}
+            </option>
+          {% endfor %}
+        </select>
+        <button type="submit">{{ 'collection.apply' | t }}</button>
+      </form>
+    {% endif %}
+  </div>
+
+  {% paginate collection.products by section.settings.products_per_page %}
+    {% if collection.products.size > 0 %}
+      <div
+        class="collection-page__grid"
+        style="
+          --columns-mobile: {{ section.settings.columns_mobile }};
+          --columns-desktop: {{ section.settings.columns_desktop }};
+        "
+      >
+        {% for product in collection.products %}
+          {% render 'product-card', product: product, show_vendor: section.settings.show_vendor %}
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="collection-page__pagination" aria-label="{{ 'collection.pagination' | t }}">
+          {{ paginate | default_pagination }}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p class="collection-page__empty">{{ 'collection.empty' | t }}</p>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% stylesheet %}
+  .collection-page {
+    display: grid;
+    gap: 2rem;
+    padding-block: var(--spacing-section-mobile);
+  }
+
+  .collection-page__header {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .collection-page__description,
+  .collection-page__count,
+  .collection-page__empty {
+    color: var(--color-muted);
+  }
+
+  .collection-page__toolbar {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .collection-page__filters,
+  .collection-page__sort {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-background);
+  }
+
+  .collection-page__filters > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    padding: 1rem;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .collection-page__filters > summary::-webkit-details-marker,
+  .collection-page__filter-group > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .collection-page__filters-panel {
+    display: grid;
+    gap: 1rem;
+    border-top: 1px solid var(--color-border);
+    padding: 1rem;
+  }
+
+  .collection-page__active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .collection-page__active-filters a,
+  .collection-page__filter-value {
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+
+  .collection-page__active-filters a {
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .collection-page__filter-group {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+  }
+
+  .collection-page__filter-group:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .collection-page__filter-group > summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .collection-page__filter-values {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 0.75rem;
+  }
+
+  .collection-page__filter-value {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-muted);
+  }
+
+  .collection-page__filter-value.is-active {
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+
+  .collection-page__sort {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .collection-page__sort label {
+    font-weight: 600;
+  }
+
+  .collection-page__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns-mobile), minmax(0, 1fr));
+    gap: var(--spacing-grid);
+  }
+
+  .collection-page__pagination {
+    display: flex;
+    justify-content: center;
+  }
+
+  .collection-page__pagination .prev,
+  .collection-page__pagination .page,
+  .collection-page__pagination .next {
+    padding: 0.35rem;
+  }
+
+  @media (min-width: 750px) {
+    .collection-page {
+      padding-block: var(--spacing-section-desktop);
+    }
+
+    .collection-page__header,
+    .collection-page__toolbar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+
+    .collection-page__sort {
+      grid-template-columns: auto minmax(12rem, 1fr) auto;
+      align-items: center;
+    }
+
+    .collection-page__grid {
+      grid-template-columns: repeat(var(--columns-desktop), minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "t:labels.show_filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sorting",
+      "label": "t:labels.show_sorting",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:labels.products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:labels.show_vendor",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

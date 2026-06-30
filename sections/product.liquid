@@ -1,0 +1,303 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+%}
+
+<section class="product-page">
+  <div class="product-page__media">
+    {% if product.images.size > 0 %}
+      {% for image in product.images limit: section.settings.media_limit %}
+        {% liquid
+          assign image_alt = image.alt | default: product.title
+        %}
+        <div class="product-page__image-wrap">
+          {{
+            image
+            | image_url: width: 1400
+            | image_tag: class: 'product-page__image', alt: image_alt
+          }}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="product-page__image-wrap">
+        {{ 'product-1' | placeholder_svg_tag: 'product-page__placeholder' }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product-page__content">
+    {% if section.settings.show_vendor %}
+      {% if product.vendor != blank %}
+        <p class="product-page__vendor">{{ product.vendor }}</p>
+      {% endif %}
+    {% endif %}
+
+    <h1>{{ product.title }}</h1>
+
+    <p class="product-page__price">{{ current_variant.price | money }}</p>
+
+    <div class="product-page__form">
+      {% form 'product', product, id: 'ProductPageForm', class: 'product-page__form-element' %}
+        {% if product.variants.size > 1 %}
+          <label for="ProductVariant">{{ 'product.variant' | t }}</label>
+          <select id="ProductVariant" name="id">
+            {% for variant in product.variants %}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == current_variant %}
+                  selected
+                {% endif %}
+                {% unless variant.available %}
+                  disabled
+                {% endunless %}
+              >
+                {{ variant.title }} - {{ variant.price | money }}
+                {% unless variant.available %}
+                  - {{ 'product.unavailable' | t }}
+                {% endunless %}
+              </option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {% endif %}
+
+        <label for="ProductQuantity">{{ 'product.quantity' | t }}</label>
+        <input
+          id="ProductQuantity"
+          type="number"
+          name="quantity"
+          min="1"
+          value="1"
+        >
+
+        <button
+          type="submit"
+          {% unless current_variant.available %}
+            disabled
+          {% endunless %}
+        >
+          {% if current_variant.available %}
+            {{ 'product.add_to_cart' | t }}
+          {% else %}
+            {{ 'product.unavailable' | t }}
+          {% endif %}
+        </button>
+      {% endform %}
+    </div>
+
+    <div class="product-page__accordions">
+      {% if section.settings.show_description %}
+        {% if product.description != blank %}
+          <details class="product-page__accordion" open>
+            <summary>{{ 'product.description' | t }}</summary>
+            <div class="product-page__accordion-content">
+              {{ product.description }}
+            </div>
+          </details>
+        {% endif %}
+      {% endif %}
+
+      {% if section.settings.details_text != blank %}
+        <details class="product-page__accordion">
+          <summary>{{ section.settings.details_heading }}</summary>
+          <div class="product-page__accordion-content">
+            {{ section.settings.details_text | newline_to_br }}
+          </div>
+        </details>
+      {% endif %}
+
+      {% if section.settings.shipping_text != blank %}
+        <details class="product-page__accordion">
+          <summary>{{ section.settings.shipping_heading }}</summary>
+          <div class="product-page__accordion-content">
+            {{ section.settings.shipping_text | newline_to_br }}
+          </div>
+        </details>
+      {% endif %}
+
+      {% if section.settings.faq_text != blank %}
+        <details class="product-page__accordion">
+          <summary>{{ section.settings.faq_heading }}</summary>
+          <div class="product-page__accordion-content">
+            {{ section.settings.faq_text | newline_to_br }}
+          </div>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .product-page {
+    display: grid;
+    gap: 2rem;
+    padding-block: var(--spacing-section-mobile);
+  }
+
+  .product-page__media {
+    display: grid;
+    gap: var(--spacing-grid);
+  }
+
+  .product-page__image-wrap {
+    overflow: hidden;
+    border-radius: var(--radius-media);
+    background-color: var(--color-background-secondary);
+  }
+
+  .product-page__image,
+  .product-page__placeholder {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .product-page__content {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .product-page__vendor {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .product-page__price {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .product-page__form form {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .product-page__form label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .product-page__accordions {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-start: 0.75rem;
+  }
+
+  .product-page__accordion {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .product-page__accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    padding-block: 1rem;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .product-page__accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .product-page__accordion summary::after {
+    content: '+';
+    color: var(--color-muted);
+  }
+
+  .product-page__accordion[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .product-page__accordion-content {
+    color: var(--color-muted);
+    padding-block-end: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .product-page {
+      grid-template-columns: minmax(0, 1.1fr) minmax(22rem, 0.9fr);
+      gap: 4rem;
+      padding-block: var(--spacing-section-desktop);
+    }
+
+    .product-page__content {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.product",
+  "settings": [
+    {
+      "type": "range",
+      "id": "media_limit",
+      "label": "t:labels.media_limit",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:labels.show_vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:labels.show_description",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "details_heading",
+      "label": "t:labels.details_heading",
+      "default": "Product details"
+    },
+    {
+      "type": "textarea",
+      "id": "details_text",
+      "label": "t:labels.details_text",
+      "default": "Add product details in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "shipping_heading",
+      "label": "t:labels.shipping_heading",
+      "default": "Shipping and returns"
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_text",
+      "label": "t:labels.shipping_text",
+      "default": "Add shipping and returns information in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "t:labels.faq_heading",
+      "default": "Product FAQ"
+    },
+    {
+      "type": "textarea",
+      "id": "faq_text",
+      "label": "t:labels.faq_text",
+      "default": "Add product FAQ content in the theme editor."
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

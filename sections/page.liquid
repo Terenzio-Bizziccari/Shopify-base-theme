@@ -1,0 +1,94 @@
+<section class="page-main page-main--{{ section.settings.content_width }}">
+  {% if section.settings.show_title %}
+    <header class="page-main__header">
+      <h1>{{ page.title }}</h1>
+    </header>
+  {% endif %}
+
+  <div class="page-main__content">
+    {% if page.content != blank %}
+      {{ page.content }}
+    {% else %}
+      <p>{{ section.settings.empty_text }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .page-main {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: var(--spacing-section-mobile);
+  }
+
+  .page-main--narrow {
+    max-width: 48rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .page-main--standard {
+    max-width: 64rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .page-main__content {
+    color: var(--color-foreground);
+  }
+
+  .page-main__content > * + * {
+    margin-block-start: 1rem;
+  }
+
+  .page-main__content p,
+  .page-main__content li {
+    color: var(--color-muted);
+  }
+
+  .page-main__content a {
+    color: var(--color-foreground);
+  }
+
+  @media (min-width: 750px) {
+    .page-main {
+      padding-block: var(--spacing-section-desktop);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "t:labels.show_title",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "t:labels.content_width",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:options.page_width.narrow"
+        },
+        {
+          "value": "standard",
+          "label": "t:options.page_width.standard"
+        }
+      ],
+      "default": "narrow"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "t:labels.empty_text",
+      "default": "Add page content in Shopify admin."
+    }
+  ]
+}
+{% endschema %}

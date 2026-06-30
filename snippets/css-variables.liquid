@@ -1,0 +1,50 @@
+{% style %}
+  {% # Loads all font variantions with display: swap %}
+  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+
+  :root {
+    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
+    --font-primary--style: {{ settings.type_primary_font.style }};
+    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-body-size: {{ settings.body_font_size }}px;
+    --font-body-line-height: {{ settings.body_line_height }}%;
+    --font-heading-size-mobile: {{ settings.heading_font_size_mobile }}px;
+    --font-heading-size-desktop: {{ settings.heading_font_size_desktop }}px;
+    --font-heading-size-2-mobile: {{ settings.heading_font_size_mobile | times: 0.75 | round }}px;
+    --font-heading-size-2-desktop: {{ settings.heading_font_size_desktop | times: 0.75 | round }}px;
+    --font-heading-size-3-mobile: {{ settings.heading_font_size_mobile | times: 0.55 | round }}px;
+    --font-heading-size-3-desktop: {{ settings.heading_font_size_desktop | times: 0.55 | round }}px;
+    --font-heading-line-height: {{ settings.heading_line_height }}%;
+    --font-heading-weight: {{ settings.heading_font_weight }};
+    --page-width: {{ settings.max_page_width }};
+    --page-margin: {{ settings.min_page_margin }}px;
+    --spacing-section-mobile: {{ settings.section_spacing_mobile }}px;
+    --spacing-section-desktop: {{ settings.section_spacing_desktop }}px;
+    --spacing-grid: {{ settings.grid_gap }}px;
+    --color-background: {{ settings.background_color }};
+    --color-foreground: {{ settings.foreground_color }};
+    --color-background-secondary: {{ settings.background_secondary_color }};
+    --color-border: {{ settings.border_color }};
+    --color-muted: {{ settings.muted_text_color }};
+    --color-accent: {{ settings.accent_color }};
+    --color-accent-contrast: {{ settings.accent_contrast_color }};
+    --radius-input: {{ settings.input_corner_radius }}px;
+    --radius-button: {{ settings.button_corner_radius }}px;
+    --radius-card: {{ settings.card_corner_radius }}px;
+    --radius-media: {{ settings.media_corner_radius }}px;
+    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --button-border-width: {{ settings.button_border_width }}px;
+    --button-padding-block: {{ settings.button_vertical_padding }}px;
+    --button-padding-inline: {{ settings.button_horizontal_padding }}px;
+    --button-font-weight: {{ settings.button_font_weight }};
+    --button-text-transform: {{ settings.button_text_transform }};
+    --product-card-border-width: {{ settings.product_card_border_width }}px;
+    --product-card-padding: {{ settings.product_card_padding }}px;
+    --product-card-gap: {{ settings.product_card_gap }}px;
+    --product-card-image-ratio: {{ settings.product_card_image_ratio }};
+    --product-card-text-align: {{ settings.product_card_text_alignment }};
+  }
+{% endstyle %}

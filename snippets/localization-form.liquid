@@ -1,0 +1,130 @@
+{% doc %}
+  Renders Shopify language and country selectors.
+
+  @param {string} [class] - Optional wrapper class
+  @param {string} [id_prefix] - Optional prefix for form control IDs
+  @param {boolean} [show_language] - Show the language selector
+  @param {boolean} [show_country] - Show the country selector
+
+  @example
+  {% render 'localization-form', class: 'site-header__localization', id_prefix: 'HeaderLocalization' %}
+{% enddoc %}
+
+{% liquid
+  assign wrapper_class = class | default: ''
+  assign control_id_prefix = id_prefix | default: 'Localization'
+  assign form_id = control_id_prefix | append: 'Form'
+  assign show_language_selector = true
+  assign show_country_selector = true
+  assign language_count = localization.available_languages | size
+  assign country_count = localization.available_countries | size
+  assign render_form = false
+
+  if show_language == false
+    assign show_language_selector = false
+  endif
+
+  if show_country == false
+    assign show_country_selector = false
+  endif
+
+  if show_language_selector
+    if language_count > 1
+      assign render_form = true
+    endif
+  endif
+
+  if show_country_selector
+    if country_count > 1
+      assign render_form = true
+    endif
+  endif
+%}
+
+{% if render_form %}
+  <div class="localization-form {{ wrapper_class }}">
+    {% form 'localization', id: form_id, class: 'localization-form__form' %}
+      {% if show_language_selector %}
+        {% if language_count > 1 %}
+          <label class="localization-form__label" for="{{ control_id_prefix }}Language">
+            {{ 'localization.language' | t }}
+          </label>
+          <select
+            id="{{ control_id_prefix }}Language"
+            class="localization-form__select"
+            name="locale_code"
+            autocomplete="language"
+          >
+            {% for language in localization.available_languages %}
+              <option
+                value="{{ language.iso_code }}"
+                {% if language.iso_code == localization.language.iso_code %}
+                  selected
+                {% endif %}
+              >
+                {{ language.endonym_name | capitalize }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      {% endif %}
+
+      {% if show_country_selector %}
+        {% if country_count > 1 %}
+          <label class="localization-form__label" for="{{ control_id_prefix }}Country">
+            {{ 'localization.country' | t }}
+          </label>
+          <select
+            id="{{ control_id_prefix }}Country"
+            class="localization-form__select"
+            name="country_code"
+            autocomplete="country"
+          >
+            {% for country in localization.available_countries %}
+              <option
+                value="{{ country.iso_code }}"
+                {% if country.iso_code == localization.country.iso_code %}
+                  selected
+                {% endif %}
+              >
+                {{ country.name }} - {{ country.currency.iso_code }} {{ country.currency.symbol }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      {% endif %}
+
+      <button class="localization-form__submit" type="submit">
+        {{ 'localization.update' | t }}
+      </button>
+    {% endform %}
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .localization-form__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem;
+  }
+
+  .localization-form__label {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .localization-form__select {
+    min-width: 8rem;
+    min-height: 2.5rem;
+    padding-block: 0.55rem;
+    padding-inline: 0.75rem;
+  }
+
+  .localization-form__submit {
+    min-height: 2.5rem;
+    padding-block: 0.55rem;
+    padding-inline: 0.9rem;
+  }
+{% endstylesheet %}

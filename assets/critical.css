@@ -1,0 +1,284 @@
+/** Critical CSS for the theme. This file is included on every page. */
+
+/* Reset styles inspired by https://www.joshwcomeau.com/css/custom-css-reset/ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 100%;
+}
+
+html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-primary--family);
+  font-size: var(--font-body-size);
+  font-style: var(--font-primary--style);
+  font-weight: var(--font-primary--weight);
+  line-height: var(--font-body-line-height);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: currentcolor;
+  text-underline-offset: 0.18em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: currentcolor;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background-color: var(--color-background);
+  padding: 0.75rem 0.9rem;
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+select {
+  color: currentcolor;
+}
+
+button,
+.button,
+input[type='submit'],
+input[type='button'],
+.shopify-payment-button__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 2.75rem;
+  border: var(--button-border-width) solid var(--color-accent);
+  border-radius: var(--radius-button);
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  cursor: pointer;
+  font-weight: var(--button-font-weight);
+  line-height: 1;
+  padding: var(--button-padding-block) var(--button-padding-inline);
+  text-align: center;
+  text-decoration: none;
+  text-transform: var(--button-text-transform);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+button:hover,
+.button:hover,
+input[type='submit']:hover,
+input[type='button']:hover,
+.shopify-payment-button__button:hover {
+  opacity: 0.86;
+}
+
+button:disabled,
+.button[aria-disabled='true'],
+input[type='submit']:disabled,
+input[type='button']:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.button--secondary {
+  background-color: transparent;
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+dialog {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+p {
+  color: inherit;
+  text-wrap: pretty;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-foreground);
+  font-weight: var(--font-heading-weight);
+  line-height: var(--font-heading-line-height);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(var(--font-heading-size-mobile), 5vw, var(--font-heading-size-desktop));
+}
+
+h2 {
+  font-size: clamp(var(--font-heading-size-2-mobile), 3vw, var(--font-heading-size-2-desktop));
+}
+
+h3 {
+  font-size: clamp(var(--font-heading-size-3-mobile), 2vw, var(--font-heading-size-3-desktop));
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1rem;
+}
+
+p:empty {
+  display: none;
+}
+
+:is(p, h1, h2, h3, h4, h5, h6):first-child,
+:empty:first-child + :where(p, h1, h2, h3, h4, h5, h6) {
+  margin-block-start: 0;
+}
+
+:is(p, h1, h2, h3, h4, h5, h6):last-child,
+:where(p, h1, h2, h3, h4, h5, h6) + :has(+ :empty:last-child) {
+  margin-block-end: 0;
+}
+
+/** Section layout utilities */
+
+/**
+ * Setup a grid that enables both full-width and constrained layouts
+ * depending on the class of the child elements.
+ *
+ * By default, a minimum content margin is set on the left and right
+ * sides of the section and the content is centered in the viewport to
+ * not exceed the maximum page width.
+ *
+ * When a child element is given the `full-width` class, it will span
+ * the entire viewport.
+ */
+.shopify-section {
+  --content-width: min(
+    calc(var(--page-width) - var(--page-margin) * 2),
+    calc(100% - var(--page-margin) * 2)
+  );
+  --content-margin: minmax(var(--page-margin), 1fr);
+  --content-grid: var(--content-margin) var(--content-width) var(--content-margin);
+
+  /* This is required to make <img> elements work as background images */
+  position: relative;
+  grid-template-columns: var(--content-grid);
+  display: grid;
+  width: 100%;
+  row-gap: var(--spacing-section-mobile);
+}
+
+/* Child elements, by default, are constrained to the central column of the grid. */
+.shopify-section > * {
+  grid-column: 2;
+}
+
+/* Child elements that use the full-width utility class span the entire viewport. */
+.shopify-section > .full-width {
+  grid-column: 1 / -1;
+}
+
+.surface-card,
+.product-card {
+  border: var(--product-card-border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-background);
+}
+
+.product-card {
+  display: grid;
+  gap: var(--product-card-gap);
+  overflow: hidden;
+  padding: var(--product-card-padding);
+  text-align: var(--product-card-text-align);
+  text-decoration: none;
+}
+
+.product-card__media {
+  aspect-ratio: var(--product-card-image-ratio);
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background-color: var(--color-background-secondary);
+}
+
+.product-card__media img,
+.product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__content {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.product-card__title {
+  color: var(--color-foreground);
+  font-weight: 500;
+}
+
+.product-card__price,
+.product-card__vendor {
+  color: var(--color-muted);
+}
+
+@media (min-width: 750px) {
+  .shopify-section {
+    row-gap: var(--spacing-section-desktop);
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question placeholder",
+            "answer": "Answer placeholder."
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question placeholder",
+            "answer": "Answer placeholder."
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question placeholder",
+            "answer": "Answer placeholder."
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ],
+      "settings": {
+        "heading": "FAQ",
+        "text": "Add common questions and answers for your store."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
